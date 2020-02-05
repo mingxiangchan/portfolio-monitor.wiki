@@ -45,8 +45,7 @@ modules.exports = {
         "balance": {
             "usd": float,
             "btc": float,
-        },
-        "notes": string
+        }
     },
     "bitmexAccs": [
         {
@@ -58,7 +57,9 @@ modules.exports = {
                 "usd": float,
                 "btc": float,
             },
-            // walletBalanceNow - walletBalance30Days
+            // @formula: walletBalanceNow - walletBalance30Days
+            // @server provides: walletBalance and walletBalance30Days before today
+            // @frontend calculates: usd value and percentage
             // initially comes from the last recorded hourly query
             // will be updated by BitMex WS
             "earnedThisMonth": {
@@ -66,25 +67,40 @@ modules.exports = {
                 "usd": float,
                 "btc": float,
             },
+            // @formula: walletBalanceNow - walletBalance7Days
+            // @server provides: walletBalance and walletBalance7Days before today
+            // @frontend calculates: usd value and percentage
             "earnedPast7Days": {
                 "percent": integer,
                 "usd": float,
                 "btc": float,
             },
+            // @formula: walletBalanceNow - walletBalance24Hours
+            // @server provides: walletBalance and walletBalance24Hours before today
+            // @frontend calculates: usd value and percentage
             "earnedPast24Hrs": {
                 "percent": integer,
                 "usd": float,
                 "btc": float,
             },
+            // Provided by backend through ws in "margin" topic with "unrealisedPnl" key
+            // Percentage will be calculated against walletBalance
             "paperGains": {
                 "percent": integer,
                 "usd": float,
                 "btc": float,
             },
+            // @formula: paperGains / marginBalance
+            // @server provides: paper gains and marginBalance from "margin" topic
+            // @frontend calculates: leverage
             "currentLeverage": float,
+            // Provided by backend through ws in "position" topic with "currentQty" key
             "openPosition": integer,
+            // Provided by backend through ws in "position" topic with "liquidationPrice" key
             "liquidationPrice": float,
+            // Provided by backend through ws in "position" topic with "avgEntryPrice" key
             "avgEntryPrice": float,
+            // Provided by backend through ws in "margin" topic with "walletBalance" key
             "balance": {
                 "usd": float,
                 "btc": float,
